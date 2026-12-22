@@ -112,7 +112,7 @@ func (c *Covers) trim() {
 func (c *Covers) load(url string, k *cover, raw []byte, side int) {
 	var err error
 	if raw == nil {
-		slog.Debug("cover download", "prefix", c.o.Prefix, "url", url)
+		slog.Debug("cover download", "prefix", c.o.Prefix)
 		ctx, cancel := context.WithTimeout(context.Background(), askTime)
 		raw, err = c.o.Get(ctx, url)
 		cancel()
@@ -134,7 +134,7 @@ func (c *Covers) load(url string, k *cover, raw []byte, side int) {
 	}
 	c.mu.Unlock()
 	if err != nil {
-		slog.Debug("cover", "url", url, "err", err)
+		slog.Debug("cover", "prefix", c.o.Prefix, "err", err)
 		return
 	}
 	if c.o.Redraw != nil {
