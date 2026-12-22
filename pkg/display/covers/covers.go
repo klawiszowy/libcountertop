@@ -3,6 +3,8 @@ package covers
 import (
 	"container/list"
 	"context"
+	"crypto/sha256"
+	"encoding/hex"
 	"errors"
 	"image"
 	"log/slog"
@@ -166,5 +168,6 @@ func (c *Covers) register(key string, raw []byte, side int) (string, error) {
 }
 
 func (c *Covers) key(url string, side int) string {
-	return c.o.Prefix + "/" + strconv.Itoa(side) + "/" + url
+	digest := sha256.Sum256([]byte(url))
+	return c.o.Prefix + "/" + strconv.Itoa(side) + "/" + hex.EncodeToString(digest[:])
 }
